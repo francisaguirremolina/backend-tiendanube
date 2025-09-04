@@ -1,0 +1,3152 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0",
+    "title": "OCA - Tiendanube - LOCAL",
+    "contact": {}
+  },
+  "host": "api",
+  "basePath": "/v1",
+  "securityDefinitions": {},
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/auth": {
+      "get": {
+        "summary": "OAuth Tiendanube",
+        "tags": [
+          "Auth"
+        ],
+        "operationId": "OAuthTiendanube",
+        "deprecated": false,
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/onboarding/initial-state": {
+      "get": {
+        "summary": "Initial-state",
+        "tags": [
+          "Onboarding"
+        ],
+        "operationId": "Initial-state",
+        "deprecated": false,
+        "produces": [
+          "application/json; charset=utf-8"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Initial-state"
+            },
+            "examples": {
+              "application/json; charset=utf-8": {
+                "success": true,
+                "message": "Estado inicial obtenido correctamente",
+                "code": "onboarding.initial_state",
+                "alertDisabled": true,
+                "data": {
+                  "userId": "909516",
+                  "storeName": "conexa tech",
+                  "storeUrl": "https://conexatech.com",
+                  "packageSettings": {
+                    "width": 123,
+                    "height": 222,
+                    "length": 333
+                  },
+                  "dispatchSettings": {
+                    "defaultStoreId": "909516",
+                    "defaultDispatchType": "home",
+                    "activeDays": [
+                      {
+                        "day": 1,
+                        "active": false
+                      },
+                      {
+                        "day": 2,
+                        "active": false
+                      },
+                      {
+                        "day": 3,
+                        "active": false
+                      },
+                      {
+                        "day": 4,
+                        "active": false
+                      },
+                      {
+                        "day": 5,
+                        "active": false
+                      },
+                      {
+                        "day": 6,
+                        "active": false
+                      }
+                    ],
+                    "defaultTimeRange": "morning"
+                  },
+                  "shippingSettings": {
+                    "doorToDoor": 1000,
+                    "doorToStore": 2000,
+                    "storeToStore": 3000,
+                    "storeToDoor": 4000
+                  },
+                  "remitter": {
+                    "firstName": "Pedro",
+                    "lastName": "Lopez",
+                    "companyName": "Prueba",
+                    "cuit": "27354324569",
+                    "address": {
+                      "province": "Buenos Aires",
+                      "locality": "Pinamar",
+                      "number": "124",
+                      "street": "Las Palmas",
+                      "floor": "",
+                      "apartment": "",
+                      "postalCode": "1427"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Content-Security-Policy": {
+                "type": "string",
+                "default": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "X-DNS-Prefetch-Control": {
+                "type": "string",
+                "default": "off"
+              },
+              "Expect-CT": {
+                "type": "string",
+                "default": "max-age=0"
+              },
+              "X-Frame-Options": {
+                "type": "string",
+                "default": "SAMEORIGIN"
+              },
+              "Strict-Transport-Security": {
+                "type": "string",
+                "default": "max-age=15552000; includeSubDomains"
+              },
+              "X-Download-Options": {
+                "type": "string",
+                "default": "noopen"
+              },
+              "X-Content-Type-Options": {
+                "type": "string",
+                "default": "nosniff"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "type": "string",
+                "default": "none"
+              },
+              "Referrer-Policy": {
+                "type": "string",
+                "default": "no-referrer"
+              },
+              "X-XSS-Protection": {
+                "type": "string",
+                "default": "0"
+              },
+              "Access-Control-Allow-Origin": {
+                "type": "string",
+                "default": "*"
+              },
+              "Content-Length": {
+                "type": "string",
+                "default": "58"
+              },
+              "ETag": {
+                "type": "string",
+                "default": "W/\"3a-+lgf4z/I7/B6zJj47pJqZ4EIUmA\""
+              },
+              "Vary": {
+                "type": "string",
+                "default": "Accept-Encoding"
+              },
+              "Date": {
+                "type": "string",
+                "default": "Fri, 21 Oct 2022 21:03:37 GMT"
+              },
+              "Connection": {
+                "type": "string",
+                "default": "keep-alive"
+              },
+              "Keep-Alive": {
+                "type": "string",
+                "default": "timeout=5"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/onboarding/nearby-stores": {
+      "get": {
+        "summary": "Nearby Stores",
+        "tags": [
+          "Onboarding"
+        ],
+        "operationId": "NearbyStores",
+        "deprecated": false,
+        "produces": [
+          "application/json; charset=utf-8"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "postalCode",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32",
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/NearbyStores"
+            },
+            "examples": {
+              "application/json; charset=utf-8": {
+                "success": true,
+                "message": "OK",
+                "data": [
+                  {
+                    "name": "Cabildo 550",
+                    "address": {
+                      "province": "Buenos Aires",
+                      "locality": "Pinamar",
+                      "number": "550",
+                      "street": "Cabildo",
+                      "postalCode": "1427"
+                    }
+                  },
+                  {
+                    "name": "Saavedra 1876",
+                    "address": {
+                      "province": "Buenos Aires",
+                      "locality": "Pinamar",
+                      "number": "1876",
+                      "street": "Saavedra",
+                      "postalCode": "1427"
+                    }
+                  }
+                ]
+              }
+            },
+            "headers": {
+              "Content-Security-Policy": {
+                "type": "string",
+                "default": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "X-DNS-Prefetch-Control": {
+                "type": "string",
+                "default": "off"
+              },
+              "Expect-CT": {
+                "type": "string",
+                "default": "max-age=0"
+              },
+              "X-Frame-Options": {
+                "type": "string",
+                "default": "SAMEORIGIN"
+              },
+              "Strict-Transport-Security": {
+                "type": "string",
+                "default": "max-age=15552000; includeSubDomains"
+              },
+              "X-Download-Options": {
+                "type": "string",
+                "default": "noopen"
+              },
+              "X-Content-Type-Options": {
+                "type": "string",
+                "default": "nosniff"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "type": "string",
+                "default": "none"
+              },
+              "Referrer-Policy": {
+                "type": "string",
+                "default": "no-referrer"
+              },
+              "X-XSS-Protection": {
+                "type": "string",
+                "default": "0"
+              },
+              "Access-Control-Allow-Origin": {
+                "type": "string",
+                "default": "*"
+              },
+              "Content-Length": {
+                "type": "string",
+                "default": "58"
+              },
+              "ETag": {
+                "type": "string",
+                "default": "W/\"3a-+lgf4z/I7/B6zJj47pJqZ4EIUmA\""
+              },
+              "Vary": {
+                "type": "string",
+                "default": "Accept-Encoding"
+              },
+              "Date": {
+                "type": "string",
+                "default": "Fri, 21 Oct 2022 21:03:37 GMT"
+              },
+              "Connection": {
+                "type": "string",
+                "default": "keep-alive"
+              },
+              "Keep-Alive": {
+                "type": "string",
+                "default": "timeout=5"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/onboarding/auth": {
+      "post": {
+        "summary": "Authenticate",
+        "tags": [
+          "Onboarding"
+        ],
+        "operationId": "Authenticate",
+        "deprecated": false,
+        "produces": [
+          "application/json; charset=utf-8"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "Body",
+            "in": "body",
+            "required": true,
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/AuthenticateRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Authenticate"
+            },
+            "examples": {
+              "application/json; charset=utf-8": {
+                "success": true,
+                "code": "onboarding.authenticated",
+                "message": "Authentication successfully"
+              }
+            },
+            "headers": {
+              "Content-Security-Policy": {
+                "type": "string",
+                "default": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "X-DNS-Prefetch-Control": {
+                "type": "string",
+                "default": "off"
+              },
+              "Expect-CT": {
+                "type": "string",
+                "default": "max-age=0"
+              },
+              "X-Frame-Options": {
+                "type": "string",
+                "default": "SAMEORIGIN"
+              },
+              "Strict-Transport-Security": {
+                "type": "string",
+                "default": "max-age=15552000; includeSubDomains"
+              },
+              "X-Download-Options": {
+                "type": "string",
+                "default": "noopen"
+              },
+              "X-Content-Type-Options": {
+                "type": "string",
+                "default": "nosniff"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "type": "string",
+                "default": "none"
+              },
+              "Referrer-Policy": {
+                "type": "string",
+                "default": "no-referrer"
+              },
+              "X-XSS-Protection": {
+                "type": "string",
+                "default": "0"
+              },
+              "Access-Control-Allow-Origin": {
+                "type": "string",
+                "default": "*"
+              },
+              "Content-Length": {
+                "type": "string",
+                "default": "42"
+              },
+              "ETag": {
+                "type": "string",
+                "default": "W/\"2a-65NQd02B+HfxL9YVbY3ZEoc+Ckg\""
+              },
+              "Vary": {
+                "type": "string",
+                "default": "Accept-Encoding"
+              },
+              "Date": {
+                "type": "string",
+                "default": "Mon, 24 Oct 2022 16:45:16 GMT"
+              },
+              "Connection": {
+                "type": "string",
+                "default": "keep-alive"
+              },
+              "Keep-Alive": {
+                "type": "string",
+                "default": "timeout=5"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/onboarding/create-shipping": {
+      "post": {
+        "summary": "Create shipping",
+        "tags": [
+          "Onboarding"
+        ],
+        "operationId": "Createshipping",
+        "deprecated": false,
+        "produces": [
+          "application/json; charset=utf-8"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/Createshipping"
+            },
+            "examples": {
+              "application/json; charset=utf-8": {
+                "success": true,
+                "message": "Create Shipping Service successfully",
+                "code": "onboarding.create-shipping-service"
+              }
+            },
+            "headers": {
+              "Content-Security-Policy": {
+                "type": "string",
+                "default": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "X-DNS-Prefetch-Control": {
+                "type": "string",
+                "default": "off"
+              },
+              "Expect-CT": {
+                "type": "string",
+                "default": "max-age=0"
+              },
+              "X-Frame-Options": {
+                "type": "string",
+                "default": "SAMEORIGIN"
+              },
+              "Strict-Transport-Security": {
+                "type": "string",
+                "default": "max-age=15552000; includeSubDomains"
+              },
+              "X-Download-Options": {
+                "type": "string",
+                "default": "noopen"
+              },
+              "X-Content-Type-Options": {
+                "type": "string",
+                "default": "nosniff"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "type": "string",
+                "default": "none"
+              },
+              "Referrer-Policy": {
+                "type": "string",
+                "default": "no-referrer"
+              },
+              "X-XSS-Protection": {
+                "type": "string",
+                "default": "0"
+              },
+              "Access-Control-Allow-Origin": {
+                "type": "string",
+                "default": "*"
+              },
+              "Content-Length": {
+                "type": "string",
+                "default": "109"
+              },
+              "ETag": {
+                "type": "string",
+                "default": "W/\"6d-TBEeGrysd4Ezs/qnfkGcW3CI7P4\""
+              },
+              "Vary": {
+                "type": "string",
+                "default": "Accept-Encoding"
+              },
+              "Date": {
+                "type": "string",
+                "default": "Wed, 16 Nov 2022 14:14:19 GMT"
+              },
+              "Connection": {
+                "type": "string",
+                "default": "keep-alive"
+              },
+              "Keep-Alive": {
+                "type": "string",
+                "default": "timeout=5"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/onboarding/user": {
+      "put": {
+        "summary": "Edit Merchant",
+        "tags": [
+          "Onboarding"
+        ],
+        "operationId": "EditMerchant",
+        "deprecated": false,
+        "produces": [
+          "application/json; charset=utf-8"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "Body",
+            "in": "body",
+            "required": true,
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/EditMerchantRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/EditMerchant"
+            },
+            "examples": {
+              "application/json; charset=utf-8": {
+                "success": true,
+                "code": "onboarding.update_merchant",
+                "message": "Updated successfully"
+              }
+            },
+            "headers": {
+              "Content-Security-Policy": {
+                "type": "string",
+                "default": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "X-DNS-Prefetch-Control": {
+                "type": "string",
+                "default": "off"
+              },
+              "Expect-CT": {
+                "type": "string",
+                "default": "max-age=0"
+              },
+              "X-Frame-Options": {
+                "type": "string",
+                "default": "SAMEORIGIN"
+              },
+              "Strict-Transport-Security": {
+                "type": "string",
+                "default": "max-age=15552000; includeSubDomains"
+              },
+              "X-Download-Options": {
+                "type": "string",
+                "default": "noopen"
+              },
+              "X-Content-Type-Options": {
+                "type": "string",
+                "default": "nosniff"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "type": "string",
+                "default": "none"
+              },
+              "Referrer-Policy": {
+                "type": "string",
+                "default": "no-referrer"
+              },
+              "X-XSS-Protection": {
+                "type": "string",
+                "default": "0"
+              },
+              "Access-Control-Allow-Origin": {
+                "type": "string",
+                "default": "*"
+              },
+              "Content-Length": {
+                "type": "string",
+                "default": "1054"
+              },
+              "ETag": {
+                "type": "string",
+                "default": "W/\"41e-8sofcyGHHzBZKIqvxDoQBRKONEE\""
+              },
+              "Date": {
+                "type": "string",
+                "default": "Mon, 24 Oct 2022 16:45:41 GMT"
+              },
+              "Connection": {
+                "type": "string",
+                "default": "keep-alive"
+              },
+              "Keep-Alive": {
+                "type": "string",
+                "default": "timeout=5"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/webhooks/order/created": {
+      "post": {
+        "summary": "Created Order Tiendanube",
+        "tags": [
+          "Webhooks"
+        ],
+        "operationId": "CreatedOrderTiendanube",
+        "deprecated": false,
+        "produces": [
+          "application/json; charset=utf-8"
+        ],
+        "parameters": [
+          {
+            "name": "Body",
+            "in": "body",
+            "required": true,
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/CreatedOrderTiendanubeRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OrderTiendanube"
+            },
+            "examples": {
+              "application/json; charset=utf-8": {
+                "success": true,
+                "message": "Evento create para orden 9098765435 registrado correctamente",
+                "data": {
+                  "event": "create",
+                  "id": "9098765435"
+                }
+              }
+            },
+            "headers": {
+              "Content-Security-Policy": {
+                "type": "string",
+                "default": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "X-DNS-Prefetch-Control": {
+                "type": "string",
+                "default": "off"
+              },
+              "Expect-CT": {
+                "type": "string",
+                "default": "max-age=0"
+              },
+              "X-Frame-Options": {
+                "type": "string",
+                "default": "SAMEORIGIN"
+              },
+              "Strict-Transport-Security": {
+                "type": "string",
+                "default": "max-age=15552000; includeSubDomains"
+              },
+              "X-Download-Options": {
+                "type": "string",
+                "default": "noopen"
+              },
+              "X-Content-Type-Options": {
+                "type": "string",
+                "default": "nosniff"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "type": "string",
+                "default": "none"
+              },
+              "Referrer-Policy": {
+                "type": "string",
+                "default": "no-referrer"
+              },
+              "X-XSS-Protection": {
+                "type": "string",
+                "default": "0"
+              },
+              "Access-Control-Allow-Origin": {
+                "type": "string",
+                "default": "*"
+              },
+              "ETag": {
+                "type": "string",
+                "default": "W/\"5e1-cGbOID18L9GVDOagEoWIN5EEGlo\""
+              },
+              "Vary": {
+                "type": "string",
+                "default": "Accept-Encoding"
+              },
+              "Content-Encoding": {
+                "type": "string",
+                "default": "gzip"
+              },
+              "Date": {
+                "type": "string",
+                "default": "Mon, 24 Oct 2022 17:33:47 GMT"
+              },
+              "Connection": {
+                "type": "string",
+                "default": "keep-alive"
+              },
+              "Keep-Alive": {
+                "type": "string",
+                "default": "timeout=5"
+              },
+              "Transfer-Encoding": {
+                "type": "string",
+                "default": "chunked"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/panel/orders": {
+      "get": {
+        "summary": "Get Orders",
+        "tags": [
+          "Panel"
+        ],
+        "operationId": "GetOrders",
+        "deprecated": false,
+        "produces": [
+          "application/json; charset=utf-8"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "delivery",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GetOrders"
+            },
+            "examples": {
+              "application/json; charset=utf-8": {
+                "success": true,
+                "message": "OK",
+                "data": [
+                  {
+                    "orderId": "a1b2c3",
+                    "orderNumber": 1000,
+                    "shippingAddress": {
+                      "province": "Buenos Aires",
+                      "locality": "Pinamar",
+                      "number": "124",
+                      "street": "Las Palmas",
+                      "floor": "",
+                      "apartment": "",
+                      "postalCode": "1427"
+                    },
+                    "packageSettings": {
+                      "width": 123,
+                      "height": 222,
+                      "length": 333
+                    },
+                    "trackingStatus": "collected",
+                    "dispatchType": "home"
+                  },
+                  {
+                    "orderId": "a1b2c3",
+                    "orderNumber": 1001,
+                    "shippingAddress": {
+                      "province": "Buenos Aires",
+                      "locality": "Pinamar",
+                      "number": "124",
+                      "street": "Las Palmas",
+                      "floor": "",
+                      "apartment": "",
+                      "postalCode": "1427"
+                    },
+                    "packageSettings": {
+                      "width": 123,
+                      "height": 222,
+                      "length": 333
+                    },
+                    "trackingStatus": "created",
+                    "dispatchType": "store"
+                  }
+                ]
+              }
+            },
+            "headers": {
+              "Content-Security-Policy": {
+                "type": "string",
+                "default": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "X-DNS-Prefetch-Control": {
+                "type": "string",
+                "default": "off"
+              },
+              "Expect-CT": {
+                "type": "string",
+                "default": "max-age=0"
+              },
+              "X-Frame-Options": {
+                "type": "string",
+                "default": "SAMEORIGIN"
+              },
+              "Strict-Transport-Security": {
+                "type": "string",
+                "default": "max-age=15552000; includeSubDomains"
+              },
+              "X-Download-Options": {
+                "type": "string",
+                "default": "noopen"
+              },
+              "X-Content-Type-Options": {
+                "type": "string",
+                "default": "nosniff"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "type": "string",
+                "default": "none"
+              },
+              "Referrer-Policy": {
+                "type": "string",
+                "default": "no-referrer"
+              },
+              "X-XSS-Protection": {
+                "type": "string",
+                "default": "0"
+              },
+              "Access-Control-Allow-Origin": {
+                "type": "string",
+                "default": "*"
+              },
+              "ETag": {
+                "type": "string",
+                "default": "W/\"558-VY1UcJB4Uok0zxQObtbLAd8OOdQ\""
+              },
+              "Vary": {
+                "type": "string",
+                "default": "Accept-Encoding"
+              },
+              "Content-Encoding": {
+                "type": "string",
+                "default": "gzip"
+              },
+              "Date": {
+                "type": "string",
+                "default": "Mon, 24 Oct 2022 17:41:53 GMT"
+              },
+              "Connection": {
+                "type": "string",
+                "default": "keep-alive"
+              },
+              "Keep-Alive": {
+                "type": "string",
+                "default": "timeout=5"
+              },
+              "Transfer-Encoding": {
+                "type": "string",
+                "default": "chunked"
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Orders",
+        "tags": [
+          "Panel"
+        ],
+        "operationId": "CreateOrders",
+        "deprecated": false,
+        "produces": [
+          "application/json; charset=utf-8"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "Body",
+            "in": "body",
+            "required": true,
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/CreateOrdersRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/CreateOrders"
+            },
+            "examples": {
+              "application/json; charset=utf-8": {
+                "success": true,
+                "message": "Las ordenes fueron creadas correctamente.",
+                "data": [
+                  {
+                    "orderNumber": 1000,
+                    "status": "success"
+                  },
+                  {
+                    "orderNumber": 1001,
+                    "status": "failed"
+                  },
+                  {
+                    "orderNumber": 1002,
+                    "status": "success"
+                  }
+                ]
+              }
+            },
+            "headers": {
+              "Content-Security-Policy": {
+                "type": "string",
+                "default": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "X-DNS-Prefetch-Control": {
+                "type": "string",
+                "default": "off"
+              },
+              "Expect-CT": {
+                "type": "string",
+                "default": "max-age=0"
+              },
+              "X-Frame-Options": {
+                "type": "string",
+                "default": "SAMEORIGIN"
+              },
+              "Strict-Transport-Security": {
+                "type": "string",
+                "default": "max-age=15552000; includeSubDomains"
+              },
+              "X-Download-Options": {
+                "type": "string",
+                "default": "noopen"
+              },
+              "X-Content-Type-Options": {
+                "type": "string",
+                "default": "nosniff"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "type": "string",
+                "default": "none"
+              },
+              "Referrer-Policy": {
+                "type": "string",
+                "default": "no-referrer"
+              },
+              "X-XSS-Protection": {
+                "type": "string",
+                "default": "0"
+              },
+              "Access-Control-Allow-Origin": {
+                "type": "string",
+                "default": "*"
+              },
+              "Content-Length": {
+                "type": "string",
+                "default": "1054"
+              },
+              "ETag": {
+                "type": "string",
+                "default": "W/\"41e-ko61EUswvadHV+EOIvXW3cvaxfk\""
+              },
+              "Date": {
+                "type": "string",
+                "default": "Mon, 24 Oct 2022 20:09:15 GMT"
+              },
+              "Connection": {
+                "type": "string",
+                "default": "keep-alive"
+              },
+              "Keep-Alive": {
+                "type": "string",
+                "default": "timeout=5"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/panel/order": {
+      "get": {
+        "summary": "Get Order",
+        "tags": [
+          "Panel"
+        ],
+        "operationId": "GetOrder",
+        "deprecated": false,
+        "produces": [
+          "application/json; charset=utf-8"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "orderId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/GetOrder"
+            },
+            "examples": {
+              "application/json; charset=utf-8": {
+                "success": true,
+                "message": "OK",
+                "data": {
+                  "orderId": "a1b2c3",
+                  "orderNumber": 1000,
+                  "items": [
+                    {
+                      "name": "CAMISETA UNDER ARMOUR ESTUDIANTES DE LA PLATA",
+                      "price": "900.00"
+                    },
+                    {
+                      "name": "Pelota adidas",
+                      "price": "1900.00"
+                    }
+                  ],
+                  "totalSpent": "2345.00",
+                  "subtotal": "2000.00",
+                  "shippingCost": "345.00",
+                  "shippingAddress": {
+                    "province": "Buenos Aires",
+                    "locality": "Pinamar",
+                    "number": "124",
+                    "street": "Las Palmas",
+                    "floor": "",
+                    "apartment": "",
+                    "postalCode": "1427",
+                    "cuit": "20-324354567-5",
+                    "company": "conexa"
+                  },
+                  "packageSettings": {
+                    "width": 123,
+                    "height": 222,
+                    "length": 333,
+                    "bulks": 1
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Content-Security-Policy": {
+                "type": "string",
+                "default": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "X-DNS-Prefetch-Control": {
+                "type": "string",
+                "default": "off"
+              },
+              "Expect-CT": {
+                "type": "string",
+                "default": "max-age=0"
+              },
+              "X-Frame-Options": {
+                "type": "string",
+                "default": "SAMEORIGIN"
+              },
+              "Strict-Transport-Security": {
+                "type": "string",
+                "default": "max-age=15552000; includeSubDomains"
+              },
+              "X-Download-Options": {
+                "type": "string",
+                "default": "noopen"
+              },
+              "X-Content-Type-Options": {
+                "type": "string",
+                "default": "nosniff"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "type": "string",
+                "default": "none"
+              },
+              "Referrer-Policy": {
+                "type": "string",
+                "default": "no-referrer"
+              },
+              "X-XSS-Protection": {
+                "type": "string",
+                "default": "0"
+              },
+              "Access-Control-Allow-Origin": {
+                "type": "string",
+                "default": "*"
+              },
+              "ETag": {
+                "type": "string",
+                "default": "W/\"558-VY1UcJB4Uok0zxQObtbLAd8OOdQ\""
+              },
+              "Vary": {
+                "type": "string",
+                "default": "Accept-Encoding"
+              },
+              "Content-Encoding": {
+                "type": "string",
+                "default": "gzip"
+              },
+              "Date": {
+                "type": "string",
+                "default": "Mon, 24 Oct 2022 18:02:54 GMT"
+              },
+              "Connection": {
+                "type": "string",
+                "default": "keep-alive"
+              },
+              "Keep-Alive": {
+                "type": "string",
+                "default": "timeout=5"
+              },
+              "Transfer-Encoding": {
+                "type": "string",
+                "default": "chunked"
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Edit Order",
+        "tags": [
+          "Panel"
+        ],
+        "operationId": "EditOrder",
+        "deprecated": false,
+        "produces": [
+          "application/json; charset=utf-8"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "orderId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "Body",
+            "in": "body",
+            "required": true,
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/EditOrderRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/EditOrder"
+            },
+            "examples": {
+              "application/json; charset=utf-8": {
+                "success": true,
+                "message": "Orden #1000 actualizada correctamente"
+              }
+            },
+            "headers": {
+              "Content-Security-Policy": {
+                "type": "string",
+                "default": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "X-DNS-Prefetch-Control": {
+                "type": "string",
+                "default": "off"
+              },
+              "Expect-CT": {
+                "type": "string",
+                "default": "max-age=0"
+              },
+              "X-Frame-Options": {
+                "type": "string",
+                "default": "SAMEORIGIN"
+              },
+              "Strict-Transport-Security": {
+                "type": "string",
+                "default": "max-age=15552000; includeSubDomains"
+              },
+              "X-Download-Options": {
+                "type": "string",
+                "default": "noopen"
+              },
+              "X-Content-Type-Options": {
+                "type": "string",
+                "default": "nosniff"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "type": "string",
+                "default": "none"
+              },
+              "Referrer-Policy": {
+                "type": "string",
+                "default": "no-referrer"
+              },
+              "X-XSS-Protection": {
+                "type": "string",
+                "default": "0"
+              },
+              "Access-Control-Allow-Origin": {
+                "type": "string",
+                "default": "*"
+              },
+              "Content-Length": {
+                "type": "string",
+                "default": "1052"
+              },
+              "ETag": {
+                "type": "string",
+                "default": "W/\"41c-mBAWgD2TKMVNu0i9r94vtDfth9c\""
+              },
+              "Date": {
+                "type": "string",
+                "default": "Mon, 24 Oct 2022 18:32:54 GMT"
+              },
+              "Connection": {
+                "type": "string",
+                "default": "keep-alive"
+              },
+              "Keep-Alive": {
+                "type": "string",
+                "default": "timeout=5"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/panel/orders/cancel": {
+      "post": {
+        "summary": "Cancel Orders",
+        "tags": [
+          "Panel"
+        ],
+        "operationId": "CancelOrders",
+        "deprecated": false,
+        "produces": [
+          "application/json; charset=utf-8"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "Body",
+            "in": "body",
+            "required": true,
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/CancelOrdersRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/CancelOrders"
+            },
+            "examples": {
+              "application/json; charset=utf-8": {
+                "success": true,
+                "message": "Las ordenes fueron canceladas correctamente.",
+                "data": [
+                  {
+                    "orderNumber": 1000,
+                    "status": "success"
+                  },
+                  {
+                    "orderNumber": 1001,
+                    "status": "failed"
+                  },
+                  {
+                    "orderNumber": 1002,
+                    "status": "success"
+                  }
+                ]
+              }
+            },
+            "headers": {
+              "Content-Security-Policy": {
+                "type": "string",
+                "default": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "X-DNS-Prefetch-Control": {
+                "type": "string",
+                "default": "off"
+              },
+              "Expect-CT": {
+                "type": "string",
+                "default": "max-age=0"
+              },
+              "X-Frame-Options": {
+                "type": "string",
+                "default": "SAMEORIGIN"
+              },
+              "Strict-Transport-Security": {
+                "type": "string",
+                "default": "max-age=15552000; includeSubDomains"
+              },
+              "X-Download-Options": {
+                "type": "string",
+                "default": "noopen"
+              },
+              "X-Content-Type-Options": {
+                "type": "string",
+                "default": "nosniff"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "type": "string",
+                "default": "none"
+              },
+              "Referrer-Policy": {
+                "type": "string",
+                "default": "no-referrer"
+              },
+              "X-XSS-Protection": {
+                "type": "string",
+                "default": "0"
+              },
+              "Access-Control-Allow-Origin": {
+                "type": "string",
+                "default": "*"
+              },
+              "Content-Length": {
+                "type": "string",
+                "default": "1054"
+              },
+              "ETag": {
+                "type": "string",
+                "default": "W/\"41e-ko61EUswvadHV+EOIvXW3cvaxfk\""
+              },
+              "Date": {
+                "type": "string",
+                "default": "Mon, 24 Oct 2022 18:37:50 GMT"
+              },
+              "Connection": {
+                "type": "string",
+                "default": "keep-alive"
+              },
+              "Keep-Alive": {
+                "type": "string",
+                "default": "timeout=5"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/panel/orders/labels": {
+      "post": {
+        "summary": "Downloads Labels",
+        "tags": [
+          "Panel"
+        ],
+        "operationId": "DownloadsLabels",
+        "deprecated": false,
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "Body",
+            "in": "body",
+            "required": true,
+            "description": "",
+            "schema": {
+              "example": "{\r\n    \"orderIds\": [{{ordersIds}}]\r\n}",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "headers": {}
+          }
+        }
+      }
+    },
+    "/panel/orders/create": {
+      "get": {
+        "summary": "Create Orders",
+        "tags": [
+          "Panel"
+        ],
+        "operationId": "GetCreateOrders",
+        "deprecated": false,
+        "produces": [
+          "application/json; charset=utf-8"
+        ],
+        "parameters": [
+          {
+            "name": "store",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": ""
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "type": "integer",
+            "format": "int32",
+            "description": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/CreateOrders"
+            },
+            "examples": {
+              "application/json; charset=utf-8": {
+                "success": true,
+                "message": "Las ordenes fueron creadas correctamente.",
+                "data": [
+                  {
+                    "orderNumber": 1000,
+                    "status": "success"
+                  },
+                  {
+                    "orderNumber": 1001,
+                    "status": "failed"
+                  }
+                ]
+              }
+            },
+            "headers": {
+              "Content-Security-Policy": {
+                "type": "string",
+                "default": "default-src 'self';base-uri 'self';block-all-mixed-content;font-src 'self' https: data:;frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "X-DNS-Prefetch-Control": {
+                "type": "string",
+                "default": "off"
+              },
+              "Expect-CT": {
+                "type": "string",
+                "default": "max-age=0"
+              },
+              "X-Frame-Options": {
+                "type": "string",
+                "default": "SAMEORIGIN"
+              },
+              "Strict-Transport-Security": {
+                "type": "string",
+                "default": "max-age=15552000; includeSubDomains"
+              },
+              "X-Download-Options": {
+                "type": "string",
+                "default": "noopen"
+              },
+              "X-Content-Type-Options": {
+                "type": "string",
+                "default": "nosniff"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "type": "string",
+                "default": "none"
+              },
+              "Referrer-Policy": {
+                "type": "string",
+                "default": "no-referrer"
+              },
+              "X-XSS-Protection": {
+                "type": "string",
+                "default": "0"
+              },
+              "Access-Control-Allow-Origin": {
+                "type": "string",
+                "default": "*"
+              },
+              "ETag": {
+                "type": "string",
+                "default": "W/\"558-VY1UcJB4Uok0zxQObtbLAd8OOdQ\""
+              },
+              "Vary": {
+                "type": "string",
+                "default": "Accept-Encoding"
+              },
+              "Content-Encoding": {
+                "type": "string",
+                "default": "gzip"
+              },
+              "Date": {
+                "type": "string",
+                "default": "Mon, 24 Oct 2022 20:09:56 GMT"
+              },
+              "Connection": {
+                "type": "string",
+                "default": "keep-alive"
+              },
+              "Keep-Alive": {
+                "type": "string",
+                "default": "timeout=5"
+              },
+              "Transfer-Encoding": {
+                "type": "string",
+                "default": "chunked"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Initial-state": {
+      "title": "Initial-state",
+      "example": {
+        "success": true,
+        "message": "Estado inicial obtenido correctamente",
+        "code": "onboarding.initial_state",
+        "alertDisabled": true,
+        "data": {
+          "userId": "909516",
+          "storeName": "conexa tech",
+          "storeUrl": "https://conexatech.com",
+          "packageSettings": {
+            "width": 123,
+            "height": 222,
+            "length": 333
+          },
+          "dispatchSettings": {
+            "defaultStoreId": "909516",
+            "defaultDispatchType": "home",
+            "activeDays": [
+              {
+                "day": 1,
+                "active": false
+              },
+              {
+                "day": 2,
+                "active": false
+              },
+              {
+                "day": 3,
+                "active": false
+              },
+              {
+                "day": 4,
+                "active": false
+              },
+              {
+                "day": 5,
+                "active": false
+              },
+              {
+                "day": 6,
+                "active": false
+              }
+            ],
+            "defaultTimeRange": "morning"
+          },
+          "shippingSettings": {
+            "doorToDoor": 1000,
+            "doorToStore": 2000,
+            "storeToStore": 3000,
+            "storeToDoor": 4000
+          },
+          "remitter": {
+            "firstName": "Pedro",
+            "lastName": "Lopez",
+            "companyName": "Prueba",
+            "cuit": "27354324569",
+            "address": {
+              "province": "Buenos Aires",
+              "locality": "Pinamar",
+              "number": "124",
+              "street": "Las Palmas",
+              "floor": "",
+              "apartment": "",
+              "postalCode": "1427"
+            }
+          }
+        }
+      },
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "alertDisabled": {
+          "type": "boolean"
+        },
+        "data": {
+          "$ref": "#/definitions/Data"
+        }
+      },
+      "required": [
+        "success",
+        "message",
+        "code",
+        "alertDisabled",
+        "data"
+      ]
+    },
+    "Data": {
+      "title": "Data",
+      "example": {
+        "userId": "909516",
+        "storeName": "conexa tech",
+        "storeUrl": "https://conexatech.com",
+        "packageSettings": {
+          "width": 123,
+          "height": 222,
+          "length": 333
+        },
+        "dispatchSettings": {
+          "defaultStoreId": "909516",
+          "defaultDispatchType": "home",
+          "activeDays": [
+            {
+              "day": 1,
+              "active": false
+            },
+            {
+              "day": 2,
+              "active": false
+            },
+            {
+              "day": 3,
+              "active": false
+            },
+            {
+              "day": 4,
+              "active": false
+            },
+            {
+              "day": 5,
+              "active": false
+            },
+            {
+              "day": 6,
+              "active": false
+            }
+          ],
+          "defaultTimeRange": "morning"
+        },
+        "shippingSettings": {
+          "doorToDoor": 1000,
+          "doorToStore": 2000,
+          "storeToStore": 3000,
+          "storeToDoor": 4000
+        },
+        "remitter": {
+          "firstName": "Pedro",
+          "lastName": "Lopez",
+          "companyName": "Prueba",
+          "cuit": "27354324569",
+          "address": {
+            "province": "Buenos Aires",
+            "locality": "Pinamar",
+            "number": "124",
+            "street": "Las Palmas",
+            "floor": "",
+            "apartment": "",
+            "postalCode": "1427"
+          }
+        }
+      },
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "storeName": {
+          "type": "string"
+        },
+        "storeUrl": {
+          "type": "string"
+        },
+        "packageSettings": {
+          "$ref": "#/definitions/PackageSettings"
+        },
+        "dispatchSettings": {
+          "$ref": "#/definitions/DispatchSettings"
+        },
+        "shippingSettings": {
+          "$ref": "#/definitions/ShippingSettings"
+        },
+        "remitter": {
+          "$ref": "#/definitions/Remitter"
+        }
+      },
+      "required": [
+        "userId",
+        "storeName",
+        "storeUrl",
+        "packageSettings",
+        "dispatchSettings",
+        "shippingSettings",
+        "remitter"
+      ]
+    },
+    "PackageSettings": {
+      "title": "PackageSettings",
+      "example": {
+        "width": 123,
+        "height": 222,
+        "length": 333
+      },
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "height": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "length": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "length"
+      ]
+    },
+    "DispatchSettings": {
+      "title": "DispatchSettings",
+      "example": {
+        "defaultStoreId": "909516",
+        "defaultDispatchType": "home",
+        "activeDays": [
+          {
+            "day": 1,
+            "active": false
+          },
+          {
+            "day": 2,
+            "active": false
+          },
+          {
+            "day": 3,
+            "active": false
+          },
+          {
+            "day": 4,
+            "active": false
+          },
+          {
+            "day": 5,
+            "active": false
+          },
+          {
+            "day": 6,
+            "active": false
+          }
+        ],
+        "defaultTimeRange": "morning"
+      },
+      "type": "object",
+      "properties": {
+        "defaultStoreId": {
+          "type": "string"
+        },
+        "defaultDispatchType": {
+          "type": "string"
+        },
+        "activeDays": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ActiveDay"
+          }
+        },
+        "defaultTimeRange": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "defaultStoreId",
+        "defaultDispatchType",
+        "activeDays",
+        "defaultTimeRange"
+      ]
+    },
+    "ActiveDay": {
+      "title": "ActiveDay",
+      "example": {
+        "day": 1,
+        "active": false
+      },
+      "type": "object",
+      "properties": {
+        "day": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "day",
+        "active"
+      ]
+    },
+    "ShippingSettings": {
+      "title": "ShippingSettings",
+      "example": {
+        "doorToDoor": 1000,
+        "doorToStore": 2000,
+        "storeToStore": 3000,
+        "storeToDoor": 4000
+      },
+      "type": "object",
+      "properties": {
+        "doorToDoor": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "doorToStore": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "storeToStore": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "storeToDoor": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "doorToDoor",
+        "doorToStore",
+        "storeToStore",
+        "storeToDoor"
+      ]
+    },
+    "Remitter": {
+      "title": "Remitter",
+      "example": {
+        "firstName": "Pedro",
+        "lastName": "Lopez",
+        "companyName": "Prueba",
+        "cuit": "27354324569",
+        "address": {
+          "province": "Buenos Aires",
+          "locality": "Pinamar",
+          "number": "124",
+          "street": "Las Palmas",
+          "floor": "",
+          "apartment": "",
+          "postalCode": "1427"
+        }
+      },
+      "type": "object",
+      "properties": {
+        "firstName": {
+          "type": "string"
+        },
+        "lastName": {
+          "type": "string"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "cuit": {
+          "type": "string"
+        },
+        "address": {
+          "$ref": "#/definitions/Address"
+        }
+      },
+      "required": [
+        "firstName",
+        "lastName",
+        "companyName",
+        "cuit",
+        "address"
+      ]
+    },
+    "Address": {
+      "title": "Address",
+      "example": {
+        "province": "Buenos Aires",
+        "locality": "Pinamar",
+        "number": "124",
+        "street": "Las Palmas",
+        "floor": "",
+        "apartment": "",
+        "postalCode": "1427"
+      },
+      "type": "object",
+      "properties": {
+        "province": {
+          "type": "string"
+        },
+        "locality": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "street": {
+          "type": "string"
+        },
+        "floor": {
+          "type": "string"
+        },
+        "apartment": {
+          "type": "string"
+        },
+        "postalCode": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "province",
+        "locality",
+        "number",
+        "street",
+        "floor",
+        "apartment",
+        "postalCode"
+      ]
+    },
+    "NearbyStores": {
+      "title": "NearbyStores",
+      "example": {
+        "success": true,
+        "message": "OK",
+        "data": [
+          {
+            "name": "Cabildo 550",
+            "address": {
+              "province": "Buenos Aires",
+              "locality": "Pinamar",
+              "number": "550",
+              "street": "Cabildo",
+              "postalCode": "1427"
+            }
+          },
+          {
+            "name": "Saavedra 1876",
+            "address": {
+              "province": "Buenos Aires",
+              "locality": "Pinamar",
+              "number": "1876",
+              "street": "Saavedra",
+              "postalCode": "1427"
+            }
+          }
+        ]
+      },
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Data1"
+          }
+        }
+      },
+      "required": [
+        "success",
+        "message",
+        "data"
+      ]
+    },
+    "Data1": {
+      "title": "Data1",
+      "example": {
+        "name": "Cabildo 550",
+        "address": {
+          "province": "Buenos Aires",
+          "locality": "Pinamar",
+          "number": "550",
+          "street": "Cabildo",
+          "postalCode": "1427"
+        }
+      },
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "$ref": "#/definitions/Address1"
+        }
+      },
+      "required": [
+        "name",
+        "address"
+      ]
+    },
+    "Address1": {
+      "title": "Address1",
+      "example": {
+        "province": "Buenos Aires",
+        "locality": "Pinamar",
+        "number": "550",
+        "street": "Cabildo",
+        "postalCode": "1427"
+      },
+      "type": "object",
+      "properties": {
+        "province": {
+          "type": "string"
+        },
+        "locality": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "street": {
+          "type": "string"
+        },
+        "postalCode": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "province",
+        "locality",
+        "number",
+        "street",
+        "postalCode"
+      ]
+    },
+    "AuthenticateRequest": {
+      "title": "AuthenticateRequest",
+      "example": {
+        "accountNumber": "111757/001",
+        "email": "test@oca.com.ar",
+        "password": "123456"
+      },
+      "type": "object",
+      "properties": {
+        "accountNumber": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "accountNumber",
+        "email",
+        "password"
+      ]
+    },
+    "Authenticate": {
+      "title": "Authenticate",
+      "example": {
+        "success": true,
+        "code": "onboarding.authenticated",
+        "message": "Authentication successfully"
+      },
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "success",
+        "code",
+        "message"
+      ]
+    },
+    "Createshipping": {
+      "title": "Createshipping",
+      "example": {
+        "success": true,
+        "message": "Create Shipping Service successfully",
+        "code": "onboarding.create-shipping-service"
+      },
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "success",
+        "message",
+        "code"
+      ]
+    },
+    "EditMerchantRequest": {
+      "title": "EditMerchantRequest",
+      "example": {
+        "printReceipt": false,
+        "packageSettings": {
+          "width": 123,
+          "height": 222,
+          "length": 333
+        },
+        "dispatchSettings": {
+          "defaultStoreId": "909516",
+          "defaultDispatchType": "store",
+          "activeDays": [
+            {
+              "day": 1,
+              "active": false
+            },
+            {
+              "day": 2,
+              "active": false
+            },
+            {
+              "day": 3,
+              "active": false
+            },
+            {
+              "day": 4,
+              "active": false
+            },
+            {
+              "day": 5,
+              "active": false
+            },
+            {
+              "day": 6,
+              "active": false
+            }
+          ],
+          "defaultTimeRange": "morning"
+        },
+        "shippingSettings": {
+          "doorToDoor": 1000,
+          "doorToStore": 2000,
+          "storeToStore": 3000,
+          "storeToDoor": 4000
+        },
+        "remitter": {
+          "firstName": "Pedro",
+          "lastName": "Lopez",
+          "companyName": "Prueba",
+          "cuit": "27354324569",
+          "address": {
+            "province": "Buenos Aires",
+            "locality": "Pinamar",
+            "number": "124",
+            "street": "Las Palmas",
+            "floor": "PEPE",
+            "apartment": "4B",
+            "postalCode": "1427"
+          }
+        }
+      },
+      "type": "object",
+      "properties": {
+        "printReceipt": {
+          "type": "boolean"
+        },
+        "packageSettings": {
+          "$ref": "#/definitions/PackageSettings"
+        },
+        "dispatchSettings": {
+          "$ref": "#/definitions/DispatchSettings"
+        },
+        "shippingSettings": {
+          "$ref": "#/definitions/ShippingSettings"
+        },
+        "remitter": {
+          "$ref": "#/definitions/Remitter"
+        }
+      },
+      "required": [
+        "printReceipt",
+        "packageSettings",
+        "dispatchSettings",
+        "shippingSettings",
+        "remitter"
+      ]
+    },
+    "EditMerchant": {
+      "title": "EditMerchant",
+      "example": {
+        "success": true,
+        "code": "onboarding.update_merchant",
+        "message": "Updated successfully"
+      },
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "success",
+        "code",
+        "message"
+      ]
+    },
+    "CreatedOrderTiendanubeRequest": {
+      "title": "CreatedOrderTiendanubeRequest",
+      "example": {
+        "store_id": "",
+        "event": "{{webhookEvent}}",
+        "id": ""
+      },
+      "type": "object",
+      "properties": {
+        "store_id": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "store_id",
+        "event",
+        "id"
+      ]
+    },
+    "OrderTiendanube": {
+      "title": "OrderTiendanube",
+      "example": {
+        "success": true,
+        "message": "Evento create para orden 9098765435 registrado correctamente",
+        "data": {
+          "event": "create",
+          "id": "9098765435"
+        }
+      },
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/Data2"
+        }
+      },
+      "required": [
+        "success",
+        "message",
+        "data"
+      ]
+    },
+    "Data2": {
+      "title": "Data2",
+      "example": {
+        "event": "create",
+        "id": "9098765435"
+      },
+      "type": "object",
+      "properties": {
+        "event": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "event",
+        "id"
+      ]
+    },
+    "GetOrders": {
+      "title": "GetOrders",
+      "example": {
+        "success": true,
+        "message": "OK",
+        "data": [
+          {
+            "orderId": "a1b2c3",
+            "orderNumber": 1000,
+            "shippingAddress": {
+              "province": "Buenos Aires",
+              "locality": "Pinamar",
+              "number": "124",
+              "street": "Las Palmas",
+              "floor": "",
+              "apartment": "",
+              "postalCode": "1427"
+            },
+            "packageSettings": {
+              "width": 123,
+              "height": 222,
+              "length": 333
+            },
+            "trackingStatus": "collected",
+            "dispatchType": "home"
+          },
+          {
+            "orderId": "a1b2c3",
+            "orderNumber": 1001,
+            "shippingAddress": {
+              "province": "Buenos Aires",
+              "locality": "Pinamar",
+              "number": "124",
+              "street": "Las Palmas",
+              "floor": "",
+              "apartment": "",
+              "postalCode": "1427"
+            },
+            "packageSettings": {
+              "width": 123,
+              "height": 222,
+              "length": 333
+            },
+            "trackingStatus": "created",
+            "dispatchType": "store"
+          }
+        ]
+      },
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Data3"
+          }
+        }
+      },
+      "required": [
+        "success",
+        "message",
+        "data"
+      ]
+    },
+    "Data3": {
+      "title": "Data3",
+      "example": {
+        "orderId": "a1b2c3",
+        "orderNumber": 1000,
+        "shippingAddress": {
+          "province": "Buenos Aires",
+          "locality": "Pinamar",
+          "number": "124",
+          "street": "Las Palmas",
+          "floor": "",
+          "apartment": "",
+          "postalCode": "1427"
+        },
+        "packageSettings": {
+          "width": 123,
+          "height": 222,
+          "length": 333
+        },
+        "trackingStatus": "collected",
+        "dispatchType": "home"
+      },
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string"
+        },
+        "orderNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "shippingAddress": {
+          "$ref": "#/definitions/ShippingAddress"
+        },
+        "packageSettings": {
+          "$ref": "#/definitions/PackageSettings"
+        },
+        "trackingStatus": {
+          "type": "string"
+        },
+        "dispatchType": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "orderId",
+        "orderNumber",
+        "shippingAddress",
+        "packageSettings",
+        "trackingStatus",
+        "dispatchType"
+      ]
+    },
+    "ShippingAddress": {
+      "title": "ShippingAddress",
+      "example": {
+        "province": "Buenos Aires",
+        "locality": "Pinamar",
+        "number": "124",
+        "street": "Las Palmas",
+        "floor": "",
+        "apartment": "",
+        "postalCode": "1427"
+      },
+      "type": "object",
+      "properties": {
+        "province": {
+          "type": "string"
+        },
+        "locality": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "street": {
+          "type": "string"
+        },
+        "floor": {
+          "type": "string"
+        },
+        "apartment": {
+          "type": "string"
+        },
+        "postalCode": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "province",
+        "locality",
+        "number",
+        "street",
+        "floor",
+        "apartment",
+        "postalCode"
+      ]
+    },
+    "GetOrder": {
+      "title": "GetOrder",
+      "example": {
+        "success": true,
+        "message": "OK",
+        "data": {
+          "orderId": "a1b2c3",
+          "orderNumber": 1000,
+          "items": [
+            {
+              "name": "CAMISETA UNDER ARMOUR ESTUDIANTES DE LA PLATA",
+              "price": "900.00"
+            },
+            {
+              "name": "Pelota adidas",
+              "price": "1900.00"
+            }
+          ],
+          "totalSpent": "2345.00",
+          "subtotal": "2000.00",
+          "shippingCost": "345.00",
+          "shippingAddress": {
+            "province": "Buenos Aires",
+            "locality": "Pinamar",
+            "number": "124",
+            "street": "Las Palmas",
+            "floor": "",
+            "apartment": "",
+            "postalCode": "1427",
+            "cuit": "20-324354567-5",
+            "company": "conexa"
+          },
+          "packageSettings": {
+            "width": 123,
+            "height": 222,
+            "length": 333,
+            "bulks": 1
+          }
+        }
+      },
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/definitions/Data4"
+        }
+      },
+      "required": [
+        "success",
+        "message",
+        "data"
+      ]
+    },
+    "Data4": {
+      "title": "Data4",
+      "example": {
+        "orderId": "a1b2c3",
+        "orderNumber": 1000,
+        "items": [
+          {
+            "name": "CAMISETA UNDER ARMOUR ESTUDIANTES DE LA PLATA",
+            "price": "900.00"
+          },
+          {
+            "name": "Pelota adidas",
+            "price": "1900.00"
+          }
+        ],
+        "totalSpent": "2345.00",
+        "subtotal": "2000.00",
+        "shippingCost": "345.00",
+        "shippingAddress": {
+          "province": "Buenos Aires",
+          "locality": "Pinamar",
+          "number": "124",
+          "street": "Las Palmas",
+          "floor": "",
+          "apartment": "",
+          "postalCode": "1427",
+          "cuit": "20-324354567-5",
+          "company": "conexa"
+        },
+        "packageSettings": {
+          "width": 123,
+          "height": 222,
+          "length": 333,
+          "bulks": 1
+        }
+      },
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string"
+        },
+        "orderNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Item"
+          }
+        },
+        "totalSpent": {
+          "type": "string"
+        },
+        "subtotal": {
+          "type": "string"
+        },
+        "shippingCost": {
+          "type": "string"
+        },
+        "shippingAddress": {
+          "$ref": "#/definitions/ShippingAddress1"
+        },
+        "packageSettings": {
+          "$ref": "#/definitions/PackageSettings3"
+        }
+      },
+      "required": [
+        "orderId",
+        "orderNumber",
+        "items",
+        "totalSpent",
+        "subtotal",
+        "shippingCost",
+        "shippingAddress",
+        "packageSettings"
+      ]
+    },
+    "Item": {
+      "title": "Item",
+      "example": {
+        "name": "CAMISETA UNDER ARMOUR ESTUDIANTES DE LA PLATA",
+        "price": "900.00"
+      },
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "price": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "price"
+      ]
+    },
+    "ShippingAddress1": {
+      "title": "ShippingAddress1",
+      "example": {
+        "province": "Buenos Aires",
+        "locality": "Pinamar",
+        "number": "124",
+        "street": "Las Palmas",
+        "floor": "",
+        "apartment": "",
+        "postalCode": "1427",
+        "cuit": "20-324354567-5",
+        "company": "conexa"
+      },
+      "type": "object",
+      "properties": {
+        "province": {
+          "type": "string"
+        },
+        "locality": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "street": {
+          "type": "string"
+        },
+        "floor": {
+          "type": "string"
+        },
+        "apartment": {
+          "type": "string"
+        },
+        "postalCode": {
+          "type": "string"
+        },
+        "cuit": {
+          "type": "string"
+        },
+        "company": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "province",
+        "locality",
+        "number",
+        "street",
+        "floor",
+        "apartment",
+        "postalCode",
+        "cuit",
+        "company"
+      ]
+    },
+    "PackageSettings3": {
+      "title": "PackageSettings3",
+      "example": {
+        "width": 123,
+        "height": 222,
+        "length": 333,
+        "bulks": 1
+      },
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "height": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "length": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "bulks": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "length",
+        "bulks"
+      ]
+    },
+    "EditOrderRequest": {
+      "title": "EditOrderRequest",
+      "example": {
+        "destination": {
+          "province": "Buenos Aires",
+          "locality": "Bahía Blanca",
+          "number": "129",
+          "street": "Las Palmas",
+          "floor": "",
+          "apartment": "",
+          "postalCode": "8000"
+        }
+      },
+      "type": "object",
+      "properties": {
+        "destination": {
+          "$ref": "#/definitions/Destination"
+        }
+      },
+      "required": [
+        "destination"
+      ]
+    },
+    "Destination": {
+      "title": "Destination",
+      "example": {
+        "province": "Buenos Aires",
+        "locality": "Bahía Blanca",
+        "number": "129",
+        "street": "Las Palmas",
+        "floor": "",
+        "apartment": "",
+        "postalCode": "8000"
+      },
+      "type": "object",
+      "properties": {
+        "province": {
+          "type": "string"
+        },
+        "locality": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "street": {
+          "type": "string"
+        },
+        "floor": {
+          "type": "string"
+        },
+        "apartment": {
+          "type": "string"
+        },
+        "postalCode": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "province",
+        "locality",
+        "number",
+        "street",
+        "floor",
+        "apartment",
+        "postalCode"
+      ]
+    },
+    "EditOrder": {
+      "title": "EditOrder",
+      "example": {
+        "success": true,
+        "message": "Orden #1000 actualizada correctamente"
+      },
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "success",
+        "message"
+      ]
+    },
+    "CancelOrdersRequest": {
+      "title": "CancelOrdersRequest",
+      "example": {
+        "orderIds": []
+      },
+      "type": "object",
+      "properties": {
+        "orderIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "orderIds"
+      ]
+    },
+    "CancelOrders": {
+      "title": "CancelOrders",
+      "example": {
+        "success": true,
+        "message": "Las ordenes fueron canceladas correctamente.",
+        "data": [
+          {
+            "orderNumber": 1000,
+            "status": "success"
+          },
+          {
+            "orderNumber": 1001,
+            "status": "failed"
+          },
+          {
+            "orderNumber": 1002,
+            "status": "success"
+          }
+        ]
+      },
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Data5"
+          }
+        }
+      },
+      "required": [
+        "success",
+        "message",
+        "data"
+      ]
+    },
+    "Data5": {
+      "title": "Data5",
+      "example": {
+        "orderNumber": 1000,
+        "status": "success"
+      },
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "status"
+      ]
+    },
+    "CreateOrdersRequest": {
+      "title": "CreateOrdersRequest",
+      "example": {
+        "orderIds": []
+      },
+      "type": "object",
+      "properties": {
+        "orderIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "orderIds"
+      ]
+    },
+    "CreateOrders": {
+      "title": "CreateOrders",
+      "example": {
+        "success": true,
+        "message": "Las ordenes fueron creadas correctamente.",
+        "data": [
+          {
+            "orderNumber": 1000,
+            "status": "success"
+          },
+          {
+            "orderNumber": 1001,
+            "status": "failed"
+          },
+          {
+            "orderNumber": 1002,
+            "status": "success"
+          }
+        ]
+      },
+      "type": "object",
+      "properties": {
+        "success": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Data5"
+          }
+        }
+      },
+      "required": [
+        "success",
+        "message",
+        "data"
+      ]
+    }
+  },
+  "tags": [
+    {
+      "name": "Auth"
+    },
+    {
+      "name": "Onboarding"
+    },
+    {
+      "name": "Webhooks"
+    },
+    {
+      "name": "Panel"
+    }
+  ]
+}
